@@ -1,0 +1,30 @@
+.next
+node_modules
+.stray-data
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+
+# Dependencies and build output
+/out
+/build
+.vercel
+
+# Local data (embedded PGlite database, uploaded photos)
+*.db
+*.sqlite
+
+# Environment and secrets
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# OS and editor
+.DS_Store
+.vscode/
+.idea/
+*.log
+npm-debug.log*
