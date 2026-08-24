@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/*
+ * Two palettes, one set of names.
+ *
+ * `ink` is text, `paper` is ground, and both keep those roles in either theme —
+ * only their values change. That matters because components reference the
+ * token, so anything that reads correctly in light reads correctly in dark
+ * without a single `dark:` override to keep in sync.
+ */
+@theme {
+  --color-ink: #0d0d0f;
+  --color-paper: #fbfaf8;
+  --color-muted: #6b6b73;
+  --color-line: #e4e2dd;
+  --color-accent: #2f6f4f;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-ink: #f4f3f0;
+    --color-paper: #0d0d0f;
+    --color-muted: #9a9aa4;
+    --color-line: #2b2b32;
+    --color-accent: #6fbf92;
+  }
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The finder flow is used one-handed, while walking, often mid-conversation.
+   Nothing in it should require precision (DESIGN 19.8). */
+button, a {
+  touch-action: manipulation;
+}
